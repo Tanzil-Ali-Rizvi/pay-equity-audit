@@ -1,0 +1,22 @@
+order,check_id,check,python_value
+1,employees,"Employees, 2025",10632.0
+2,women_pct,Women (%),42.249812
+3,part_time,Likely part-time,536.0
+4,full_time,Full-time,10096.0
+5,raw_gap_all,"Raw median gap, all employees (%)",1.355432
+6,median_men_ft,"Median base, full-time men ($)",100506.37
+7,median_women_ft,"Median base, full-time women ($)",102717.74
+8,raw_gap_ft,"Raw median gap, full-time (%)",-2.200229
+9,total_gap_ft,"Total-pay median gap, full-time (%)",5.09779
+10,ot_share_men,Overtime share of men's pay (%),11.113171
+11,ot_share_women,Overtime share of women's pay (%),2.962878
+12,groups_tested,Comparator groups tested,165.0
+13,groups_flagged,Groups at 5%+ against women,30.0
+14,groups_adjust,Groups to adjust,5.0
+15,groups_justify,Groups to justify,7.0
+16,below_min,Full-time below range minimum,112.0
+17,above_max,Above range maximum,28.0
+18,at_max,At range maximum,3894.0
+19,gap_cost,Cost: gap adjustments ($),656090.085828
+20,min_cost,Cost: raise to range minimum ($),293245.7
+21,total_cost,Total adjustment cost ($),949335.785828

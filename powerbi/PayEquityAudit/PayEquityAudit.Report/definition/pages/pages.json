@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "p1_overview",
+    "p2_qa",
+    "p3_groups",
+    "p4_ranges",
+    "p5_overtime",
+    "p6_market",
+    "p7_cohorts",
+    "p8_how",
+    "p9_guide"
+  ],
+  "activePageName": "p1_overview"
+}

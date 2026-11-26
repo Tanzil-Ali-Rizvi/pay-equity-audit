@@ -1,0 +1,36 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "Employees_Source", "Ranges_Source", "GroupStats_Source", "Employees_Staging", "Ranges_Staging", "Employees", "Groups", "Departments", "Ranges", "GapTrend", "Findings", "UKUS", "UKSummary", "Reconciliation", "Model Guide", "_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+queryGroup '1 Parameters'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup '2 Source (raw)'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup '3 Staging'
+
+	annotation PBI_QueryGroupOrder = 2
+
+ref table Employees
+ref table Groups
+ref table Departments
+ref table Ranges
+ref table GapTrend
+ref table Findings
+ref table UKUS
+ref table UKSummary
+ref table Reconciliation
+ref table 'Model Guide'
+ref table _Measures

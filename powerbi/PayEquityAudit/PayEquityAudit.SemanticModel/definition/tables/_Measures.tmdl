@@ -1,0 +1,492 @@
+table _Measures
+	lineageTag: 1418e286-af1d-512b-8ed1-120c6ecffe85
+
+	measure Employees =
+			COUNTROWS(Employees) + 0
+		formatString: #,0
+		displayFolder: 01 Core
+		lineageTag: 558f251a-49f2-5596-b847-53e3aada18f7
+
+	measure Women =
+			CALCULATE(COUNTROWS(Employees), KEEPFILTERS(Employees[female] = 1)) + 0
+		formatString: #,0
+		displayFolder: 01 Core
+		lineageTag: b6082586-7ea6-5dcd-8ea8-7c13d842a6c7
+
+	measure Men =
+			CALCULATE(COUNTROWS(Employees), KEEPFILTERS(Employees[female] = 0)) + 0
+		formatString: #,0
+		displayFolder: 01 Core
+		lineageTag: 4d78280d-1c68-5d4e-bb2d-d12670935670
+
+	measure 'Women %' =
+			DIVIDE([Women], [Employees]) * 100
+		formatString: 0.0
+		displayFolder: 01 Core
+		lineageTag: 2172d8f6-4f21-5620-a460-c15ad6dc2194
+
+	measure 'Likely Part-Time' =
+			CALCULATE(COUNTROWS(Employees), KEEPFILTERS(Employees[likely_part_time] = TRUE())) + 0
+		formatString: #,0
+		displayFolder: 01 Core
+		lineageTag: e63e08b5-0f1b-5059-ba96-4b620c46753f
+
+	measure 'Part-Time Women %' =
+			CALCULATE([Women %], KEEPFILTERS(Employees[likely_part_time] = TRUE()))
+		formatString: 0.0
+		displayFolder: 01 Core
+		lineageTag: 516aa4d9-2c2e-54fe-be2f-805cb837124c
+
+	measure 'Full-Time' =
+			CALCULATE(COUNTROWS(Employees), KEEPFILTERS(Employees[full_time] = 1)) + 0
+		formatString: #,0
+		displayFolder: 01 Core
+		lineageTag: 7b82810d-deda-5e31-8c24-660c650e51e5
+
+	measure 'Base Payroll $M' =
+			DIVIDE(SUM(Employees[base_salary]), 1e6)
+		formatString: #,0.0
+		displayFolder: 01 Core
+		lineageTag: 1e319c03-736e-52a6-8076-18494d9d9019
+
+	measure 'Adjusted Gap % (regression)' =
+			CALCULATE(SUM(GapTrend[adjusted_gap]), GapTrend[year] = 2025)
+		formatString: 0.00
+		displayFolder: 01 Core
+		lineageTag: f9d02755-6ab5-54f8-972b-2deaa901d0c2
+
+	measure 'Adjusted Gap CI High %' =
+			CALCULATE(SUM(GapTrend[adjusted_ci_high]), GapTrend[year] = 2025)
+		formatString: 0.00
+		displayFolder: 01 Core
+		lineageTag: bd4be364-8e0a-564b-92d6-caf4bfdf4d4c
+
+	measure 'Median Base Men FT' =
+			CALCULATE(MEDIAN(Employees[base_salary]), KEEPFILTERS(Employees[female] = 0), KEEPFILTERS(Employees[full_time] = 1))
+		formatString: $#,0
+		displayFolder: 02 Pay Gaps
+		lineageTag: 01d7e388-00b6-5eee-a490-1cd5cfa2dc8e
+
+	measure 'Median Base Women FT' =
+			CALCULATE(MEDIAN(Employees[base_salary]), KEEPFILTERS(Employees[female] = 1), KEEPFILTERS(Employees[full_time] = 1))
+		formatString: $#,0
+		displayFolder: 02 Pay Gaps
+		lineageTag: a605d0b9-8afa-5639-9a90-1042d1814a01
+
+	measure 'Raw Gap FT %' =
+			VAR m = [Median Base Men FT]
+			VAR w = [Median Base Women FT]
+			RETURN DIVIDE(m - w, m) * 100
+		formatString: 0.0
+		displayFolder: 02 Pay Gaps
+		lineageTag: 8c64361e-6ce8-59ee-80da-7f537d03ad64
+
+	measure 'Raw Gap All %' =
+			VAR m = CALCULATE(MEDIAN(Employees[base_salary]), KEEPFILTERS(Employees[female] = 0))
+			VAR w = CALCULATE(MEDIAN(Employees[base_salary]), KEEPFILTERS(Employees[female] = 1))
+			RETURN DIVIDE(m - w, m) * 100
+		formatString: 0.00
+		displayFolder: 02 Pay Gaps
+		lineageTag: 491e3b81-0747-532b-9c44-199a75dc710e
+
+	measure 'Total Pay Gap FT %' =
+			VAR m = CALCULATE(MEDIAN(Employees[total_pay]), KEEPFILTERS(Employees[female] = 0), KEEPFILTERS(Employees[full_time] = 1))
+			VAR w = CALCULATE(MEDIAN(Employees[total_pay]), KEEPFILTERS(Employees[female] = 1), KEEPFILTERS(Employees[full_time] = 1))
+			RETURN DIVIDE(m - w, m) * 100
+		formatString: 0.0
+		displayFolder: 02 Pay Gaps
+		lineageTag: c7c78711-1a6e-5cf0-bb58-1ccb225410ee
+
+	measure 'Mean Gap FT %' =
+			VAR m = CALCULATE(AVERAGE(Employees[base_salary]), KEEPFILTERS(Employees[female] = 0), KEEPFILTERS(Employees[full_time] = 1))
+			VAR w = CALCULATE(AVERAGE(Employees[base_salary]), KEEPFILTERS(Employees[female] = 1), KEEPFILTERS(Employees[full_time] = 1))
+			RETURN DIVIDE(m - w, m) * 100
+		formatString: 0.0
+		displayFolder: 02 Pay Gaps
+		lineageTag: e22a4b97-512b-575f-888e-6b95c21356cd
+
+	measure 'Women FT' =
+			CALCULATE(COUNTROWS(Employees), KEEPFILTERS(Employees[female] = 1), KEEPFILTERS(Employees[full_time] = 1)) + 0
+		formatString: #,0
+		displayFolder: 03 Comparator Groups
+		lineageTag: b208bfa2-c020-5da3-b695-b15ffaed168d
+
+	measure 'Men FT' =
+			CALCULATE(COUNTROWS(Employees), KEEPFILTERS(Employees[female] = 0), KEEPFILTERS(Employees[full_time] = 1)) + 0
+		formatString: #,0
+		displayFolder: 03 Comparator Groups
+		lineageTag: a42775a1-6da3-589e-9574-6ff0be02ce8d
+
+	measure 'Group Tested' =
+			IF(HASONEVALUE(Groups[comparator]), IF([Women FT] >= 3 && [Men FT] >= 3, 1, 0))
+		formatString: 0
+		displayFolder: 03 Comparator Groups
+		lineageTag: d614ba4e-db74-58d2-9728-6cdf34d42cbb
+
+	measure 'Group Gap %' =
+			IF([Group Tested] = 1, [Raw Gap FT %])
+		formatString: 0.0
+		displayFolder: 03 Comparator Groups
+		lineageTag: e83a7882-db2b-5432-bef2-932e4ee437d4
+
+	measure 'Unexplained Gap %' =
+			IF([Group Tested] = 1, SELECTEDVALUE(Groups[unexplained_gap]))
+		formatString: 0.0
+		displayFolder: 03 Comparator Groups
+		lineageTag: 50a4a185-551c-5fce-bbc7-87d231a132cf
+
+	measure 'Unexplained p' =
+			IF([Group Tested] = 1, SELECTEDVALUE(Groups[unexplained_p]))
+		formatString: 0.000
+		displayFolder: 03 Comparator Groups
+		lineageTag: 11fc47e6-25ea-594c-b7f2-c20b573f54d9
+
+	measure 'Group Action' =
+			VAR t = [Group Tested]
+			VAR g = [Raw Gap FT %]
+			VAR u = SELECTEDVALUE(Groups[unexplained_gap])
+			VAR p = SELECTEDVALUE(Groups[unexplained_p])
+			RETURN IF(t = 1, SWITCH(TRUE(), g < 5, "None", u >= 5 && p < 0.05, "Adjust", u >= 5, "Justify", "Explained"))
+		displayFolder: 03 Comparator Groups
+		lineageTag: bb3eef22-8b4b-5217-8963-4f350bad06db
+
+	measure 'Groups Tested' =
+			COUNTROWS(FILTER(VALUES(Groups[comparator]), [Group Tested] = 1)) + 0
+		formatString: 0
+		displayFolder: 03 Comparator Groups
+		lineageTag: 30227342-ca92-5ea1-b914-e8979096b7bd
+
+	measure 'Groups Flagged' =
+			COUNTROWS(FILTER(VALUES(Groups[comparator]), [Group Tested] = 1 && [Raw Gap FT %] >= 5)) + 0
+		formatString: 0
+		displayFolder: 03 Comparator Groups
+		lineageTag: 81a20198-c880-548b-aa58-7cce5931b625
+
+	measure 'Groups Women Paid 5%+ More' =
+			COUNTROWS(FILTER(VALUES(Groups[comparator]), [Group Tested] = 1 && [Raw Gap FT %] <= -5)) + 0
+		formatString: 0
+		displayFolder: 03 Comparator Groups
+		lineageTag: 332ecc6f-396b-5f94-9faa-da1869452f72
+
+	measure 'Groups to Adjust' =
+			COUNTROWS(FILTER(VALUES(Groups[comparator]), [Group Action] = "Adjust")) + 0
+		formatString: 0
+		displayFolder: 03 Comparator Groups
+		lineageTag: f6539ee7-862a-5365-84fa-c14dcd8a0e25
+
+	measure 'Groups to Justify' =
+			COUNTROWS(FILTER(VALUES(Groups[comparator]), [Group Action] = "Justify")) + 0
+		formatString: 0
+		displayFolder: 03 Comparator Groups
+		lineageTag: 432d66ba-7a9d-57ce-866a-d326f805be2a
+
+	measure 'Groups Explained' =
+			COUNTROWS(FILTER(VALUES(Groups[comparator]), [Group Action] = "Explained")) + 0
+		formatString: 0
+		displayFolder: 03 Comparator Groups
+		lineageTag: e27a65e6-c2e6-5d13-927a-0ec48cd29c2c
+
+	measure 'Groups Needing Action' =
+			[Groups to Adjust] + [Groups to Justify]
+		formatString: 0
+		displayFolder: 03 Comparator Groups
+		lineageTag: c0295215-be73-5938-86cc-7f1d98b5ee02
+
+	measure 'Median Compa-Ratio' =
+			CALCULATE(MEDIAN(Employees[compa_ratio]), KEEPFILTERS(Employees[has_range] = TRUE()), KEEPFILTERS(Employees[full_time] = 1))
+		formatString: 0.00
+		displayFolder: 04 Pay Ranges
+		lineageTag: 4ffb90a9-71f6-5f41-83f4-3d7237355577
+
+	measure 'Compa-Ratio Men' =
+			CALCULATE([Median Compa-Ratio], KEEPFILTERS(Employees[female] = 0))
+		formatString: 0.00
+		displayFolder: 04 Pay Ranges
+		lineageTag: aa85b503-bef7-5c83-aba6-3edfa3816802
+
+	measure 'Compa-Ratio Women' =
+			CALCULATE([Median Compa-Ratio], KEEPFILTERS(Employees[female] = 1))
+		formatString: 0.00
+		displayFolder: 04 Pay Ranges
+		lineageTag: fc2a18c0-149e-53d3-b386-00957725c6e4
+
+	measure 'Below Minimum' =
+			SUM(Employees[below_min]) + 0
+		formatString: #,0
+		displayFolder: 04 Pay Ranges
+		lineageTag: cdadcb9b-3376-5f2b-abfc-b146ba2a3408
+
+	measure 'Above Maximum' =
+			SUM(Employees[above_max]) + 0
+		formatString: #,0
+		displayFolder: 04 Pay Ranges
+		lineageTag: 3418033d-9272-536e-b77c-2336eaf5bccc
+
+	measure 'At Maximum' =
+			SUM(Employees[at_max]) + 0
+		formatString: #,0
+		displayFolder: 04 Pay Ranges
+		lineageTag: 19c89505-b6e7-598a-bb07-ad21d14e405d
+
+	measure 'At Maximum %' =
+			DIVIDE(CALCULATE([At Maximum], KEEPFILTERS(Employees[full_time] = 1)), CALCULATE(COUNTROWS(Employees), KEEPFILTERS(Employees[has_range] = TRUE()), KEEPFILTERS(Employees[full_time] = 1))) * 100
+		formatString: 0.0
+		displayFolder: 04 Pay Ranges
+		lineageTag: 468c4917-b4d2-5c3e-863e-1d3b89a0ca87
+
+	measure 'Employees With Range' =
+			CALCULATE(COUNTROWS(Employees), KEEPFILTERS(Employees[has_range] = TRUE())) + 0
+		formatString: #,0
+		displayFolder: 04 Pay Ranges
+		lineageTag: 6656c632-1de4-5839-acb2-fa380c9930c0
+
+	measure 'Overtime $M' =
+			DIVIDE(SUM(Employees[overtime_pay]), 1e6)
+		formatString: #,0.0
+		displayFolder: 05 Overtime
+		lineageTag: 686f9058-062e-5a3d-afbf-e8a218ce156c
+
+	measure 'Overtime Share Men %' =
+			CALCULATE(DIVIDE(SUM(Employees[overtime_pay]), SUM(Employees[total_pay])) * 100, KEEPFILTERS(Employees[female] = 0), KEEPFILTERS(Employees[full_time] = 1))
+		formatString: 0.0
+		displayFolder: 05 Overtime
+		lineageTag: 1a6b1407-bd9d-5791-8d7f-0a511abb5077
+
+	measure 'Overtime Share Women %' =
+			CALCULATE(DIVIDE(SUM(Employees[overtime_pay]), SUM(Employees[total_pay])) * 100, KEEPFILTERS(Employees[female] = 1), KEEPFILTERS(Employees[full_time] = 1))
+		formatString: 0.0
+		displayFolder: 05 Overtime
+		lineageTag: 102f7f29-74aa-5256-baab-ea0e8953c951
+
+	measure 'Overtime Share of Total %' =
+			DIVIDE([Overtime $M], CALCULATE([Overtime $M], ALLSELECTED(Employees))) * 100
+		formatString: 0.0
+		displayFolder: 05 Overtime
+		lineageTag: 4554f825-4b7f-5f43-850d-02279a07b61b
+
+	measure 'Gap Adjustment Cost' =
+			SUMX(FILTER(VALUES(Groups[comparator]), [Group Action] = "Adjust"),
+			    VAR u = CALCULATE(SELECTEDVALUE(Groups[unexplained_gap])) / 100
+			    RETURN CALCULATE(SUMX(Employees, VAR nb = Employees[base_salary] / (1 - u)
+			        VAR capped = IF(ISBLANK(Employees[maximum]), nb, MIN(nb, Employees[maximum]))
+			        RETURN MAX(0, capped - Employees[base_salary])), KEEPFILTERS(Employees[female] = 1), KEEPFILTERS(Employees[full_time] = 1))) + 0
+		formatString: $#,0
+		displayFolder: 06 Adjustment Cost
+		lineageTag: bbb8f013-7592-57b5-b79b-d73ff1075e19
+
+	measure 'Women Lifted' =
+			SUMX(FILTER(VALUES(Groups[comparator]), [Group Action] = "Adjust"),
+			    VAR u = CALCULATE(SELECTEDVALUE(Groups[unexplained_gap])) / 100
+			    RETURN CALCULATE(COUNTROWS(FILTER(Employees, MIN(Employees[base_salary] / (1 - u), IF(ISBLANK(Employees[maximum]), 1e12, Employees[maximum])) > Employees[base_salary])), KEEPFILTERS(Employees[female] = 1), KEEPFILTERS(Employees[full_time] = 1))) + 0
+		formatString: #,0
+		displayFolder: 06 Adjustment Cost
+		lineageTag: 82d5bae8-7a86-5bce-a551-0f039bad8a4e
+
+	measure 'Raise to Minimum Cost' =
+			SUM(Employees[min_lift]) + 0
+		formatString: $#,0
+		displayFolder: 06 Adjustment Cost
+		lineageTag: 13031b0e-c131-56f2-ae71-27e8f407da43
+
+	measure 'Total Adjustment Cost' =
+			[Gap Adjustment Cost] + [Raise to Minimum Cost]
+		formatString: $#,0
+		displayFolder: 06 Adjustment Cost
+		lineageTag: ebed7c6f-51f3-574a-97ac-b685d5cb6a4e
+
+	measure 'Adjustment Cost % of Payroll' =
+			DIVIDE([Total Adjustment Cost], SUM(Employees[base_salary])) * 100
+		formatString: 0.000
+		displayFolder: 06 Adjustment Cost
+		lineageTag: 068aaab3-90e1-55cf-b082-4b44f81231ab
+
+	measure 'Adjustment Cost $k' =
+			DIVIDE([Total Adjustment Cost], 1000)
+		formatString: $#,0
+		displayFolder: 06 Adjustment Cost
+		lineageTag: 45d76de0-7eda-5df8-9192-1f565305b1bc
+
+	measure 'Department Status' =
+			IF(HASONEVALUE(Departments[department]), SWITCH(TRUE(), [Groups to Adjust] > 0, "Adjust", [Groups to Justify] > 0, "Review", [Below Minimum] > 0, "Raise to minimum", "Equitable"))
+		displayFolder: 07 Departments
+		lineageTag: 0afcb988-30bd-5c8e-99c9-1c9feaf5a64e
+
+	measure 'US Parents (UK)' =
+			COUNTROWS(UKUS)
+		formatString: 0
+		displayFolder: 08 Market Benchmark
+		lineageTag: 25bf3898-6a46-5003-abe7-753febaf615c
+
+	measure 'US Parents Median Gap %' =
+			MEDIAN(UKUS[median_gap])
+		formatString: 0.0
+		displayFolder: 08 Market Benchmark
+		lineageTag: 9ef6491e-2ba9-5cbe-bd81-4a925bcf488b
+
+	measure 'US Parents at 5%+ %' =
+			DIVIDE(COUNTROWS(FILTER(UKUS, UKUS[median_gap] >= 5)), COUNTROWS(UKUS)) * 100
+		formatString: 0
+		displayFolder: 08 Market Benchmark
+		lineageTag: d8cb8f0e-faca-50e0-9238-22d590c99c0d
+
+	measure 'UK Median Gap % (latest)' =
+			CALCULATE(SUM(UKSummary[median_of_median_gaps]), UKSummary[year] = MAX(UKSummary[year]))
+		formatString: 0.0
+		displayFolder: 08 Market Benchmark
+		lineageTag: 85af2ddd-fdb5-5a18-b911-93a943d6db65
+
+	measure 'UK Median Gap % by Year' =
+			SUM(UKSummary[median_of_median_gaps])
+		formatString: 0.0
+		displayFolder: 08 Market Benchmark
+		lineageTag: 03aaf7ff-04e0-5cb0-8e2a-a85129200bdb
+
+	measure 'UK US-Parent Median Gap % by Year' =
+			SUM(UKSummary[us_median_of_median_gaps])
+		formatString: 0.0
+		displayFolder: 08 Market Benchmark
+		lineageTag: 57d99937-eb1f-50ce-99cd-3e7ce23d7add
+
+	measure 'UK Employers Filing (latest)' =
+			CALCULATE(SUM(UKSummary[employers]), UKSummary[year] = MAX(UKSummary[year]))
+		formatString: #,0
+		displayFolder: 08 Market Benchmark
+		lineageTag: 92ce1e2e-ec57-5e76-82c7-63a55cbc9aae
+
+	measure 'This Employer Adjusted Gap %' =
+			[Adjusted Gap % (regression)]
+		formatString: 0.0
+		displayFolder: 08 Market Benchmark
+		lineageTag: eb3a9f53-fdae-5fa6-afcc-358b673319db
+
+	measure 'Cohort Gap FT %' =
+			IF([Women FT] >= 3 && [Men FT] >= 3, [Raw Gap FT %])
+		formatString: 0.0
+		displayFolder: 09 Cohorts
+		lineageTag: d02b7282-7606-5b21-abb3-bac0831522dc
+
+	measure 'Long-Service Share %' =
+			DIVIDE(SUM(Employees[long_service]), [Employees]) * 100
+		formatString: 0.0
+		displayFolder: 09 Cohorts
+		lineageTag: 2a118b85-b0c7-52c7-a36b-3c1a4a9c5f56
+
+	measure 'Raw Gap All % by Year' =
+			SUM(GapTrend[raw_gap_all])
+		formatString: 0.00
+		displayFolder: 11 Chart Helpers
+		lineageTag: c6075428-1f43-54ba-a0a1-2476b8602b7e
+
+	measure 'Adjusted Gap % by Year' =
+			SUM(GapTrend[adjusted_gap])
+		formatString: 0.00
+		displayFolder: 11 Chart Helpers
+		lineageTag: c23c5b85-c5e7-50d7-93f0-0052ffdbb970
+
+	measure 'Total Pay Gap FT % by Year' =
+			SUM(GapTrend[total_pay_gap_ft])
+		formatString: 0.00
+		displayFolder: 11 Chart Helpers
+		lineageTag: e92f27dd-6b50-539c-aa7a-02d75e277a11
+
+	measure 'EU Threshold %' =
+			5
+		formatString: 0
+		displayFolder: 11 Chart Helpers
+		lineageTag: 4e0b19e1-55a5-526e-9a51-6328a2ae7753
+
+	measure 'Finding Value' =
+			SUM(Findings[value])
+		formatString: 0.00
+		displayFolder: 11 Chart Helpers
+		lineageTag: 41c2f084-a0ce-5504-8b20-f9f378ee17a2
+
+	measure 'Finding p-value' =
+			SUM(Findings[p_value])
+		formatString: 0.000
+		displayFolder: 11 Chart Helpers
+		lineageTag: 68322d43-2b02-54e8-aea3-43e71bd34347
+
+	measure 'Rows Included' =
+			CALCULATE(COUNTROWS(Employees), KEEPFILTERS(Employees[governance_label] = "Include")) + 0
+		formatString: #,0
+		displayFolder: 10 Governance & QA
+		lineageTag: 683b517b-b8ee-5fbb-8a0f-1809aa46ae48
+
+	measure 'Rows Needing Review' =
+			CALCULATE(COUNTROWS(Employees), KEEPFILTERS(Employees[needs_review] = TRUE())) + 0
+		formatString: #,0
+		displayFolder: 10 Governance & QA
+		lineageTag: ac53baf9-08cd-52c6-b237-5869e693183b
+
+	measure 'Python Value' =
+			SUM(Reconciliation[python_value])
+		formatString: #,0.000
+		displayFolder: 10 Governance & QA
+		lineageTag: 5f81c487-2f30-50bb-90c5-9b0875ba10a7
+
+	measure 'DAX Value' =
+			SWITCH(SELECTEDVALUE(Reconciliation[check_id]),
+			    "employees", CALCULATE([Employees], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "women_pct", CALCULATE([Women %], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "part_time", CALCULATE([Likely Part-Time], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "full_time", CALCULATE([Full-Time], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "raw_gap_all", CALCULATE([Raw Gap All %], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "median_men_ft", CALCULATE([Median Base Men FT], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "median_women_ft", CALCULATE([Median Base Women FT], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "raw_gap_ft", CALCULATE([Raw Gap FT %], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "total_gap_ft", CALCULATE([Total Pay Gap FT %], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "ot_share_men", CALCULATE([Overtime Share Men %], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "ot_share_women", CALCULATE([Overtime Share Women %], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "groups_tested", CALCULATE([Groups Tested], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "groups_flagged", CALCULATE([Groups Flagged], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "groups_adjust", CALCULATE([Groups to Adjust], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "groups_justify", CALCULATE([Groups to Justify], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "below_min", CALCULATE([Below Minimum], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "above_max", CALCULATE([Above Maximum], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "at_max", CALCULATE([At Maximum], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "gap_cost", CALCULATE([Gap Adjustment Cost], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "min_cost", CALCULATE([Raise to Minimum Cost], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)),
+			    "total_cost", CALCULATE([Total Adjustment Cost], REMOVEFILTERS(Employees), REMOVEFILTERS(Groups), REMOVEFILTERS(Departments)))
+		formatString: #,0.000
+		displayFolder: 10 Governance & QA
+		lineageTag: 4b139216-7a18-5cf9-af78-90aff4f0d745
+
+	measure Difference =
+			IF(HASONEVALUE(Reconciliation[check_id]), [DAX Value] - [Python Value])
+		formatString: #,0.000
+		displayFolder: 10 Governance & QA
+		lineageTag: caf37488-6f83-56a2-8084-43243a09cfa2
+
+	measure 'Check Status' =
+			IF(HASONEVALUE(Reconciliation[check_id]), IF(ABS([Difference]) <= 0.01, "PASS", "REVIEW"))
+		displayFolder: 10 Governance & QA
+		lineageTag: 1085619d-6213-5640-b356-bcd9e91f8366
+
+	measure 'Checks Passed' =
+			SUMX(VALUES(Reconciliation[check_id]), IF(ABS([DAX Value] - [Python Value]) <= 0.01, 1, 0))
+		formatString: 0
+		displayFolder: 10 Governance & QA
+		lineageTag: 0ad77c65-f905-5cb6-8b1f-cdf5862a3491
+
+	measure 'Reconciliation Status' =
+			IF([Checks Passed] = COUNTROWS(Reconciliation), "PASS (" & [Checks Passed] & " of " & COUNTROWS(Reconciliation) & ")", "REVIEW")
+		displayFolder: 10 Governance & QA
+		lineageTag: 6396825b-3790-5481-8ac2-b83cf1809aaf
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 341d253d-4d89-59e7-9570-73beddb89836
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows({}, type table [Placeholder = text])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

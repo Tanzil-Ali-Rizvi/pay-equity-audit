@@ -1,0 +1,50 @@
+table Findings
+	lineageTag: 080b9dfc-8487-5d97-8995-436aa80e0382
+
+	column group
+		dataType: string
+		lineageTag: 71370549-c5fa-50c8-8826-454530c8187e
+		summarizeBy: none
+		sourceColumn: group
+	column finding
+		dataType: string
+		sortByColumn: order
+		lineageTag: 690d45bd-d11b-5519-9ea0-dd4c975b4b4f
+		summarizeBy: none
+		sourceColumn: finding
+	column value
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5b983961-a4af-56e2-8225-65665488d105
+		summarizeBy: sum
+		sourceColumn: value
+	column p_value
+		dataType: double
+		formatString: 0.000
+		lineageTag: 82b674e7-c9b1-51b6-8f16-15216f956a8a
+		summarizeBy: sum
+		sourceColumn: p_value
+	column note
+		dataType: string
+		lineageTag: 438ebd66-98e1-5397-ad7c-2086131f2d9c
+		summarizeBy: none
+		sourceColumn: note
+	column order
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: a4c6ba9e-5bf6-5579-b0f9-d97c2cc65c57
+		summarizeBy: none
+		sourceColumn: order
+	partition Findings = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "findings.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"value", type number}, {"p_value", type number}, {"order", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,69 @@
+expression DataFolder = "C:/Users/ASUS/Downloads/pay_equity_powerbi/data/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3637e131-e742-548a-8e58-889a9bc81a23
+	queryGroup: '1 Parameters'
+
+	annotation PBI_ResultType = Text
+
+expression Employees_Source =
+		let
+		    Source = Csv.Document(File.Contents(DataFolder & "employees.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _)
+		in
+		    Blanks
+	lineageTag: 00d6c322-1cd9-5c62-905d-182fed353fe3
+	queryGroup: '2 Source (raw)'
+
+	annotation PBI_ResultType = Table
+
+expression Ranges_Source =
+		let
+		    Source = Csv.Document(File.Contents(DataFolder & "ranges.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _)
+		in
+		    Blanks
+	lineageTag: ca868b08-0a36-5170-a887-3098d73f3a34
+	queryGroup: '2 Source (raw)'
+
+	annotation PBI_ResultType = Table
+
+expression GroupStats_Source =
+		let
+		    Source = Csv.Document(File.Contents(DataFolder & "group_stats.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _)
+		in
+		    Blanks
+	lineageTag: 1e8cb9aa-a8e6-5fd6-8636-996d09443c06
+	queryGroup: '2 Source (raw)'
+
+	annotation PBI_ResultType = Table
+
+expression Employees_Staging =
+		let
+		    Source = Employees_Source,
+		    Typed = Table.TransformColumnTypes(Source, {{"employee_key", type text}, {"department", type text}, {"department_name", type text},
+		        {"division", type text}, {"grade", type text}, {"family", type text}, {"gender", type text}, {"base_salary", type number},
+		        {"overtime_pay", type number}, {"longevity_pay", type number}}, "en-US"),
+		    Kept = Table.SelectRows(Typed, each [base_salary] <> null and [gender] <> null),
+		    Zeros = Table.ReplaceValue(Kept, null, 0, Replacer.ReplaceValue, {"overtime_pay", "longevity_pay"})
+		in
+		    Zeros
+	lineageTag: d0be2f22-fbf1-5bcf-8209-14d357521006
+	queryGroup: '3 Staging'
+
+	annotation PBI_ResultType = Table
+
+expression Ranges_Staging =
+		let
+		    Source = Ranges_Source,
+		    Typed = Table.TransformColumnTypes(Source, {{"grade", type text}, {"plan", type text}, {"family", type text}, {"minimum", type number},
+		        {"midpoint", type number}, {"maximum", type number}, {"range_type", type text}}, "en-US")
+		in
+		    Typed
+	lineageTag: dd31bb91-9aae-5caa-8481-dcc7d8cb9a95
+	queryGroup: '3 Staging'
+
+	annotation PBI_ResultType = Table
+

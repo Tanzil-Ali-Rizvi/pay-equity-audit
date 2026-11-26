@@ -1,0 +1,39 @@
+# Held-out set: written after the build set and never tuned on. Reported, not gated.
+- q: "Do we have an equal pay problem?"
+  tool: overview
+- q: "Walk me through the police numbers"
+  tool: department_profile
+  args: {department: POL}
+- q: "Corrections department: any issues?"
+  tool: department_profile
+  args: {department: COR}
+- q: "Why is POL 20 flagged?"
+  tool: group_detail
+  args: {group: "POL | 20"}
+- q: "What needs a decision this cycle?"
+  tool: review_queue
+- q: "List the groups we must justify"
+  tool: review_queue
+  args: {action: Justify}
+- q: "What is the total cost of the pay adjustments?"
+  tool: remediation_budget
+- q: "We have $800k set aside. Is that enough?"
+  tool: remediation_budget
+  args: {budget: 800000.0}
+- q: "Is overtime driving the difference in earnings?"
+  tool: gap_drivers
+- q: "How many staff are topped out at the maximum?"
+  tool: pay_ranges
+- q: "Has pay equity improved since 2019?"
+  tool: trend
+- q: "How does JPMorgan's UK gap look?"
+  tool: uk_benchmark
+  args: {company: jpmorgan}
+- q: "Which departments have the most people below minimum?"
+  tool: rank_departments
+  args: {metric: below_min}
+- q: "Biggest departments by headcount"
+  tool: rank_departments
+  args: {metric: employees}
+- q: "What does the EU directive mean for us?"
+  tool: overview

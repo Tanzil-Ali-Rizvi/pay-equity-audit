@@ -1,0 +1,210 @@
+table Employees
+	lineageTag: 62bdd62a-7918-5a7d-84d3-3dd17748ce73
+
+	column employee_key
+		dataType: string
+		lineageTag: df38581a-b63f-59d9-811e-f5e418fb74e7
+		summarizeBy: none
+		sourceColumn: employee_key
+	column department
+		dataType: string
+		lineageTag: 8af0ff00-0c0d-591a-a554-af81cf8c6be5
+		summarizeBy: none
+		sourceColumn: department
+	column department_name
+		dataType: string
+		lineageTag: 011638db-a396-553d-b91b-19adec9d696c
+		summarizeBy: none
+		sourceColumn: department_name
+	column division
+		dataType: string
+		lineageTag: e4e5aaa9-0e74-5c12-b6de-a2e1600af9f4
+		summarizeBy: none
+		sourceColumn: division
+	column grade
+		dataType: string
+		lineageTag: 80448194-581a-5916-b2fc-b11e6e8fdb83
+		summarizeBy: none
+		sourceColumn: grade
+	column family
+		dataType: string
+		lineageTag: 0b1bfd18-68c8-59c0-9ee0-1f14289dedec
+		summarizeBy: none
+		sourceColumn: family
+	column gender
+		dataType: string
+		lineageTag: 0b4b13e2-a0f5-5fb5-8d17-065c44761e8e
+		summarizeBy: none
+		sourceColumn: gender
+	column base_salary
+		dataType: double
+		formatString: $#,0
+		lineageTag: 804e09cc-3921-5502-b161-59c9990fb988
+		summarizeBy: sum
+		sourceColumn: base_salary
+	column overtime_pay
+		dataType: double
+		formatString: $#,0
+		lineageTag: 69e40517-51ce-5a48-b98c-93e483843085
+		summarizeBy: sum
+		sourceColumn: overtime_pay
+	column longevity_pay
+		dataType: double
+		formatString: $#,0
+		lineageTag: 0a2a1b66-bf75-59ec-9932-285d1844a64c
+		summarizeBy: sum
+		sourceColumn: longevity_pay
+	column minimum
+		dataType: double
+		formatString: $#,0
+		lineageTag: c0d49da3-7525-5fc8-a77a-d3db54f9244e
+		summarizeBy: sum
+		sourceColumn: minimum
+	column midpoint
+		dataType: double
+		formatString: $#,0
+		lineageTag: 2a3b4c13-b18e-5141-a3c3-98ee1ac78c64
+		summarizeBy: sum
+		sourceColumn: midpoint
+	column maximum
+		dataType: double
+		formatString: $#,0
+		lineageTag: 870bc22b-44ad-589b-adf5-2215724764d1
+		summarizeBy: sum
+		sourceColumn: maximum
+	column female
+		dataType: int64
+		formatString: 0
+		lineageTag: df917130-79f8-5c5f-b969-bf5aa7aa0e25
+		summarizeBy: sum
+		sourceColumn: female
+	column total_pay
+		dataType: double
+		formatString: $#,0
+		lineageTag: f564537c-ca59-5c84-b221-701b57addce6
+		summarizeBy: sum
+		sourceColumn: total_pay
+	column long_service
+		dataType: int64
+		formatString: 0
+		lineageTag: da08a7d7-70c2-5adb-a272-efd2d496d70f
+		summarizeBy: sum
+		sourceColumn: long_service
+	column has_range
+		dataType: boolean
+		lineageTag: a041e0c3-a372-522b-ac25-aef3802685c4
+		summarizeBy: none
+		sourceColumn: has_range
+	column likely_part_time
+		dataType: boolean
+		lineageTag: bc943940-9729-5371-aa42-4aebaf210ee1
+		summarizeBy: none
+		sourceColumn: likely_part_time
+	column full_time
+		dataType: int64
+		formatString: 0
+		lineageTag: 675a7781-8337-52b5-a9f2-98844fa728c7
+		summarizeBy: sum
+		sourceColumn: full_time
+	column comparator
+		dataType: string
+		lineageTag: e1898688-9616-5f18-adbe-bb702aa8e946
+		summarizeBy: none
+		sourceColumn: comparator
+	column compa_ratio
+		dataType: double
+		formatString: 0.00
+		lineageTag: fe9df7a8-0c3a-594e-94f1-d0806914bc95
+		summarizeBy: sum
+		sourceColumn: compa_ratio
+	column range_position
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8ae62574-e35e-5161-8358-35ed7cee6d00
+		summarizeBy: sum
+		sourceColumn: range_position
+	column below_min
+		dataType: int64
+		formatString: 0
+		lineageTag: 753eec86-0c31-5eab-bb43-b6ca5b9317f0
+		summarizeBy: sum
+		sourceColumn: below_min
+	column above_max
+		dataType: int64
+		formatString: 0
+		lineageTag: 437cb46b-8d48-5557-8e43-4365df822249
+		summarizeBy: sum
+		sourceColumn: above_max
+	column at_max
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e4bc2b9-9337-5ebb-b876-813300c63e6d
+		summarizeBy: sum
+		sourceColumn: at_max
+	column min_lift
+		dataType: double
+		formatString: $#,0
+		lineageTag: c6d7802d-bf34-5226-8c3d-7a04a45cb16c
+		summarizeBy: sum
+		sourceColumn: min_lift
+	column salary_band_order
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 3a830b38-f3f5-588a-aa2e-f229341f23fe
+		summarizeBy: none
+		sourceColumn: salary_band_order
+	column salary_band
+		dataType: string
+		sortByColumn: salary_band_order
+		lineageTag: 0bd28e10-403c-596d-a4ae-55c6da87d99d
+		summarizeBy: none
+		sourceColumn: salary_band
+	column governance_label
+		dataType: string
+		lineageTag: d2b9ef61-3ab6-57bb-bf97-bd37be650173
+		summarizeBy: none
+		sourceColumn: governance_label
+	column needs_review
+		dataType: boolean
+		lineageTag: ff0faf07-6da0-5a8a-b61a-26f6497d6a64
+		summarizeBy: none
+		sourceColumn: needs_review
+	partition Employees = m
+		mode: import
+		source =
+				let
+				    Source = Employees_Staging,
+				    R = Table.SelectColumns(Ranges_Staging, {"grade", "minimum", "midpoint", "maximum"}),
+				    Joined = Table.NestedJoin(Source, {"grade"}, R, {"grade"}, "r", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Joined, "r", {"minimum", "midpoint", "maximum"}),
+				    GradeMed = Table.Group(Source, {"grade"}, {{"grade_median", each List.Median([base_salary]), type number}}),
+				    J2 = Table.NestedJoin(Expanded, {"grade"}, GradeMed, {"grade"}, "g", JoinKind.LeftOuter),
+				    E2 = Table.ExpandTableColumn(J2, "g", {"grade_median"}),
+				    F1 = Table.AddColumn(E2, "female", each if [gender] = "F" then 1 else 0, Int64.Type),
+				    T1 = Table.AddColumn(F1, "total_pay", each [base_salary] + [overtime_pay] + [longevity_pay], type number),
+				    L1 = Table.AddColumn(T1, "long_service", each if [longevity_pay] > 0 then 1 else 0, Int64.Type),
+				    H1 = Table.AddColumn(L1, "has_range", each [minimum] <> null, type logical),
+				    P1 = Table.AddColumn(H1, "likely_part_time", each if [has_range] then [base_salary] < 0.9 * [minimum] else [base_salary] < 0.7 * [grade_median], type logical),
+				    P2 = Table.AddColumn(P1, "full_time", each if [likely_part_time] then 0 else 1, Int64.Type),
+				    C1 = Table.AddColumn(P2, "comparator", each [department] & " | " & [grade], type text),
+				    C2 = Table.AddColumn(C1, "compa_ratio", each if [has_range] then [base_salary] / [midpoint] else null, type number),
+				    C3 = Table.AddColumn(C2, "range_position", each if [has_range] then ([base_salary] - [minimum]) / ([maximum] - [minimum]) else null, type number),
+				    B1 = Table.AddColumn(C3, "below_min", each if [has_range] and not [likely_part_time] and [base_salary] < [minimum] - 0.5 then 1 else 0, Int64.Type),
+				    B2 = Table.AddColumn(B1, "above_max", each if [has_range] and [base_salary] > [maximum] + 0.5 then 1 else 0, Int64.Type),
+				    B3 = Table.AddColumn(B2, "at_max", each if [has_range] and Number.Abs([base_salary] - [maximum]) <= 0.5 then 1 else 0, Int64.Type),
+				    M1 = Table.AddColumn(B3, "min_lift", each if [below_min] = 1 then [minimum] - [base_salary] else 0, type number),
+				    S0 = Table.AddColumn(M1, "salary_band_order", each if [base_salary] < 60000 then 1 else if [base_salary] < 90000 then 2
+				        else if [base_salary] < 120000 then 3 else if [base_salary] < 150000 then 4 else 5, Int64.Type),
+				    S1 = Table.AddColumn(S0, "salary_band", each {"<$60k", "$60-90k", "$90-120k", "$120-150k", "$150k+"}{[salary_band_order] - 1}, type text),
+				    G1 = Table.AddColumn(S1, "governance_label", each
+				        if [likely_part_time] then "Exclude: likely part-time (base under 90% of grade minimum)"
+				        else if not [has_range] then "Check: no published FY26 range for this grade"
+				        else if [below_min] = 1 then "Check: full-time but below range minimum"
+				        else "Include", type text),
+				    G2 = Table.AddColumn(G1, "needs_review", each Text.StartsWith([governance_label], "Check"), type logical),
+				    Out = Table.RemoveColumns(G2, {"grade_median"})
+				in
+				    Out
+
+	annotation PBI_ResultType = Table

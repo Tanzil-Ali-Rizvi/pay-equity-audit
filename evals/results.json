@@ -1,0 +1,44 @@
+{
+  "results": {
+    "tool_selection": {
+      "passed": 42,
+      "total": 42,
+      "score": 1.0,
+      "gate": 0.95
+    },
+    "grounding": {
+      "passed": 129,
+      "total": 129,
+      "score": 1.0,
+      "gate": 1.0
+    },
+    "tamper_caught": {
+      "passed": 1604,
+      "total": 1604,
+      "score": 1.0,
+      "gate": 1.0
+    },
+    "claims": {
+      "passed": 1,
+      "total": 1,
+      "score": 1.0,
+      "gate": 1.0,
+      "adjusted_gap": 0.5078708871227744,
+      "adjusted_ci_high": 1.0035734108460148,
+      "base_gap_ft": -2.200228701922073,
+      "total_pay_gap_ft": 5.097789950199349,
+      "remediation_pct_payroll": 0.08739409237724166
+    }
+  },
+  "held_out_tool_selection": {
+    "passed": 14,
+    "total": 15,
+    "score": 0.9333333333333333
+  },
+  "misses": [],
+  "held_out_misses": [
+    "We have $800k set aside. Is that enough? -> expected remediation_budget {'budget': 800000.0}, got {'tool': 'overview', 'args': {}}"
+  ],
+  "tamper_collisions_skipped": 428,
+  "passed": true
+}

@@ -1,0 +1,8 @@
+relationship 86bf224f-02e3-5309-ab0f-06fd9c655a01
+	fromColumn: Employees.comparator
+	toColumn: Groups.comparator
+
+relationship d1c63a43-398e-5fd5-ae13-4ffb90635bc1
+	fromColumn: Employees.department
+	toColumn: Departments.department
+

@@ -1,0 +1,8 @@
+group,finding,value,p_value,note,order
+Decomposition,1. Raw (full-time),-1.708192,0.00429,"n = 10,096; R² 0.001",1
+Decomposition,2. + grade,1.925682,0.0,"n = 10,096; R² 0.854",2
+Decomposition,3. + department,0.380561,0.182086,"n = 10,096; R² 0.860",3
+Decomposition,4. + long service,0.507871,0.045715,"n = 10,096; R² 0.888",4
+Headline,"Adjusted gap, 95% CI low",0.009686,,"OLS, HC1 robust SE",10
+Headline,"Adjusted gap, 95% CI high",1.003573,,"OLS, HC1 robust SE",11
+Ranges,Grades where women's compa-ratio is lower,28.0,0.044721,of 61 grades (sign test),12

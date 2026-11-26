@@ -1,0 +1,108 @@
+# Build set: the planner is tuned on these. Gate: 95% correct tool and key arguments.
+- q: "Is our pay fair?"
+  tool: overview
+- q: "Give me the headline pay equity results"
+  tool: overview
+- q: "What is the gender pay gap?"
+  tool: overview
+- q: "Are we equitable overall?"
+  tool: overview
+- q: "Summary of the audit"
+  tool: overview
+- q: "Tell me about the police department"
+  tool: department_profile
+  args: {department: POL}
+- q: "How is the library system doing on pay equity?"
+  tool: department_profile
+  args: {department: LIB}
+- q: "Profile of Fire and Rescue Services"
+  tool: department_profile
+  args: {department: FRS}
+- q: "Is HHS paying women fairly?"
+  tool: department_profile
+  args: {department: HHS}
+- q: "What about the Sheriff's Office?"
+  tool: department_profile
+  args: {department: SHF}
+- q: "Department of Transportation pay gap"
+  tool: department_profile
+  args: {department: DOT}
+- q: "What is going on in POL grade 15?"
+  tool: group_detail
+  args: {group: "POL | 15"}
+- q: "Explain the LIB 24 group"
+  tool: group_detail
+  args: {group: "LIB | 24"}
+- q: "Recreation grade M3"
+  tool: group_detail
+  args: {group: "REC | M3"}
+- q: "Animal services grade 20 gap"
+  tool: group_detail
+  args: {group: "OAS | 20"}
+- q: "Which groups need adjusting?"
+  tool: review_queue
+  args: {action: Adjust}
+- q: "Show me the review queue"
+  tool: review_queue
+- q: "Which groups need a documented justification?"
+  tool: review_queue
+  args: {action: Justify}
+- q: "Which flagged groups are explained by long service?"
+  tool: review_queue
+  args: {action: Explained}
+- q: "Who is paid below the range minimum?"
+  tool: review_queue
+  args: {action: Below minimum}
+- q: "Which employees are underpaid against their band?"
+  tool: review_queue
+  args: {action: Below minimum}
+- q: "How much would it cost to fix?"
+  tool: remediation_budget
+- q: "Does it fit a $1 million budget?"
+  tool: remediation_budget
+  args: {budget: 1000000.0}
+- q: "Can we afford it with $500k?"
+  tool: remediation_budget
+  args: {budget: 500000.0}
+- q: "What is the price tag for remediation?"
+  tool: remediation_budget
+- q: "Why is there a gap in total pay?"
+  tool: gap_drivers
+- q: "What explains the gap?"
+  tool: gap_drivers
+- q: "How much does overtime matter?"
+  tool: gap_drivers
+- q: "What are the compa-ratios?"
+  tool: pay_ranges
+- q: "How many people are at the top of their range?"
+  tool: pay_ranges
+- q: "How do salaries sit against the pay bands?"
+  tool: pay_ranges
+- q: "How has the gap changed since 2019?"
+  tool: trend
+- q: "Is the gap getting better over time?"
+  tool: trend
+- q: "Show the trend year by year"
+  tool: trend
+- q: "How do UK employers compare?"
+  tool: uk_benchmark
+- q: "What is the gap at Goldman Sachs?"
+  tool: uk_benchmark
+  args: {company: goldman sachs}
+- q: "How does Microsoft do in the UK?"
+  tool: uk_benchmark
+  args: {company: Microsoft}
+- q: "Benchmark us against the market"
+  tool: uk_benchmark
+- q: "Which departments have the highest pay gap?"
+  tool: rank_departments
+  args: {metric: raw_gap, order: highest}
+- q: "Which departments cost the most to fix?"
+  tool: rank_departments
+  args: {metric: remediation_cost, order: highest}
+- q: "Which departments have the most women?"
+  tool: rank_departments
+  args: {metric: women_share, order: highest}
+- q: "Which departments have the lowest adjusted gap?"
+  tool: rank_departments
+  args: {metric: adjusted_gap, order: lowest}

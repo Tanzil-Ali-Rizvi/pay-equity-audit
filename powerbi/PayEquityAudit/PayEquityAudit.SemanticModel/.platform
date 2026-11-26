@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Pay Equity Audit"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4097d333-43f7-5dfe-a570-3598f9c9b6fa"
+  }
+}

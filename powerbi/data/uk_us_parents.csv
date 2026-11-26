@@ -1,0 +1,48 @@
+us_parent,employer,sector,median_gap,mean_gap,median_bonus_gap,female_top_q,female_lower_q
+Bank of America,MERRILL LYNCH INTERNATIONAL,Finance & insurance,40.0,27.9,56.1,19.0,55.0
+Morgan Stanley,MORGAN STANLEY & CO. INTERNATIONAL PLC,Finance & insurance,34.1,43.4,63.7,18.7,53.0
+KBR,KELLOGG BROWN & ROOT (U.K.) LIMITED,Construction,32.3,24.3,31.8,15.0,46.0
+Goldman Sachs,GOLDMAN SACHS INTERNATIONAL,Finance & insurance,26.4,38.8,55.0,25.7,59.8
+Honeywell,HONEYWELL CONTROL SYSTEMS LIMITED,Admin & support,25.8,32.7,95.0,8.1,33.5
+Citigroup,CITIGROUP GLOBAL MARKETS LIMITED,Finance & insurance,24.0,34.9,56.7,17.7,52.4
+Bloomberg,Bloomberg LP,Information & tech,23.2,20.4,54.8,23.8,49.6
+Salesforce,SALESFORCE UK LIMITED,Information & tech,22.1,17.9,42.4,27.1,53.7
+Accenture,ACCENTURE (UK) LIMITED,Professional services,19.5,16.9,20.0,31.0,50.0
+S&P Global,S&P GLOBAL LIMITED,Information & tech,19.18,14.49,34.76,25.69,42.38
+Oracle,ORACLE CORPORATION UK LIMITED,Information & tech,18.5,19.3,47.6,21.7,44.7
+Intel,INTEL CORPORATION (UK) LIMITED,Professional services,18.5,17.4,32.6,29.0,44.4
+BlackRock,BLACKROCK INVESTMENT MANAGEMENT (UK) LIMITED,Finance & insurance,18.0,13.0,22.0,32.0,52.0
+American Express,AMERICAN EXPRESS SERVICES EUROPE LIMITED,Admin & support,17.8,13.1,27.9,41.0,58.0
+Dell,DELL CORPORATION LIMITED,Information & tech,17.5,18.1,36.8,18.2,33.5
+Walt Disney,THE WALT DISNEY COMPANY LIMITED,Arts & recreation,17.4,20.1,27.6,47.0,72.0
+JPMorgan Chase,"JPMORGAN CHASE BANK, NATIONAL ASSOCIATION",Not stated,16.2,15.3,25.0,29.7,50.0
+Apple,APPLE (UK) LIMITED,Information & tech,16.1,14.9,41.0,15.3,40.0
+General Electric,GE AVIATION SYSTEMS LIMITED,Manufacturing,15.8,8.3,32.5,20.0,32.0
+Cisco,CISCO INTERNATIONAL LIMITED,Information & tech,15.1,12.7,55.2,22.0,39.6
+Netflix,NETFLIX SERVICES UK LIMITED,Admin & support,15.1,16.6,,57.0,77.0
+Mastercard,MASTERCARD UK MANAGEMENT SERVICES LIMITED,Admin & support,14.7,16.1,37.4,35.8,64.2
+PepsiCo,PEPSICO INTERNATIONAL LIMITED,Other services,14.3,15.8,29.9,41.0,62.0
+Pfizer,PFIZER LIMITED,Retail & wholesale,14.1,15.6,28.1,43.2,69.0
+HP,HP INC UK LIMITED,Manufacturing,12.3,11.4,51.1,26.0,44.0
+Boeing,BOEING DEFENCE UK LIMITED,Public administration,11.3,10.8,10.3,16.7,30.5
+Moody's,MOODY'S INVESTORS SERVICE LIMITED,Information & tech,11.2,10.1,21.8,32.3,44.3
+IBM,IBM UNITED KINGDOM LIMITED,Manufacturing,11.1,10.4,34.3,24.0,34.5
+Alphabet (Google),GOOGLE UK LIMITED,Admin & support,11.0,9.0,32.0,30.0,51.0
+Johnson & Johnson,JOHNSON & JOHNSON MEDICAL LIMITED,Manufacturing,10.4,11.9,33.7,45.1,60.9
+TK Maxx (TJX),TJX UK,Retail & wholesale,7.7,16.5,18.1,55.0,77.0
+Microsoft,MICROSOFT LIMITED,Information & tech,5.6,6.4,17.7,29.4,41.8
+Mondelez,MONDELEZ UK CONFECTIONERY PRODUCTION LIMITED,Manufacturing,4.94,0.12,0.0,14.0,25.0
+Kellogg's,"KELLOGG COMPANY OF GREAT BRITAIN,LIMITED",Manufacturing,2.45,-0.7,2.28,13.0,12.0
+Lockheed Martin,LOCKHEED MARTIN UK AMPTHILL LIMITED,Manufacturing,1.8,8.1,12.6,14.7,23.3
+Marriott,MARRIOTT HOTELS LIMITED,Hospitality,1.4,1.0,-37.9,51.7,51.5
+Hilton,HILTON UK HOTELS LIMITED,Hospitality,1.2,2.8,-3.2,44.7,40.7
+Caterpillar,CATERPILLAR (U.K.) LIMITED,Manufacturing,1.0,-4.0,-29.0,14.0,15.0
+Meta,FACEBOOK UK LTD,Professional services,0.8,-3.2,89.9,25.7,27.4
+Starbucks,STARBUCKS COFFEE COMPANY (UK) LIMITED,Hospitality,0.0,5.4,-1.1,62.0,70.0
+McDonald's,MCDONALD'S RESTAURANTS LIMITED,Hospitality,0.0,1.0,-11.0,54.0,45.0
+Amazon,AMAZON UK SERVICES LTD.,Admin & support,-0.3,-2.7,-7.7,32.3,30.3
+Uber,UBER BRITANNIA LIMITED,Admin & support,-0.7,0.1,-4.4,1.2,1.3
+Costco,COSTCO WHOLESALE UK LIMITED,Retail & wholesale,-1.2,0.7,11.4,42.9,42.2
+Procter & Gamble,PROCTER & GAMBLE PRODUCT SUPPLY (U.K.) LIMITED,Manufacturing,-3.1,-3.4,-30.8,18.8,11.2
+3M,3M UNITED KINGDOM PUBLIC LIMITED COMPANY,Manufacturing,-4.0,-3.0,18.0,39.0,29.0
+Mars,MARS WRIGLEY CONFECTIONERY UK LIMITED,Manufacturing,-9.2,-3.0,-50.3,46.6,39.3

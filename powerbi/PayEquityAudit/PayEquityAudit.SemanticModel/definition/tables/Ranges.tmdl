@@ -1,0 +1,50 @@
+table Ranges
+	lineageTag: 04820d6a-6044-57b0-b75e-ca60673769ea
+
+	column grade
+		dataType: string
+		lineageTag: 72d36711-1400-5221-abbd-780fb7fd26d6
+		summarizeBy: none
+		sourceColumn: grade
+	column plan
+		dataType: string
+		lineageTag: e0c25e0f-c817-55c5-9c28-c6625a600dfc
+		summarizeBy: none
+		sourceColumn: plan
+	column family
+		dataType: string
+		lineageTag: dc7249a9-5533-524c-89e0-5531bf460a5f
+		summarizeBy: none
+		sourceColumn: family
+	column minimum
+		dataType: double
+		formatString: $#,0
+		lineageTag: 4b780255-831c-5471-b25e-25b59abf513a
+		summarizeBy: sum
+		sourceColumn: minimum
+	column midpoint
+		dataType: double
+		formatString: $#,0
+		lineageTag: 60bae4c2-420a-5ab4-bc1e-0caa714572ce
+		summarizeBy: sum
+		sourceColumn: midpoint
+	column maximum
+		dataType: double
+		formatString: $#,0
+		lineageTag: 47359c3b-7aea-506f-9b0f-4cb9c41bd1df
+		summarizeBy: sum
+		sourceColumn: maximum
+	column range_type
+		dataType: string
+		lineageTag: 5e319d8c-3d07-5d0f-b5f3-ab6ded0e44c8
+		summarizeBy: none
+		sourceColumn: range_type
+	partition Ranges = m
+		mode: import
+		source =
+				let
+				    Source = Ranges_Staging
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

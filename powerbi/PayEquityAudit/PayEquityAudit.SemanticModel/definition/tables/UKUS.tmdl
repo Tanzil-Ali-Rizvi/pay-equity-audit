@@ -1,0 +1,60 @@
+table UKUS
+	lineageTag: 89f5c6ba-5bb8-5075-934d-c3acc4999054
+
+	column us_parent
+		dataType: string
+		lineageTag: 0ace6424-4f96-576d-99cb-7676280a0555
+		summarizeBy: none
+		sourceColumn: us_parent
+	column employer
+		dataType: string
+		lineageTag: a3b2907b-8224-509e-b97b-4f02d001ffb5
+		summarizeBy: none
+		sourceColumn: employer
+	column sector
+		dataType: string
+		lineageTag: e78e7310-72bf-5314-bfd1-4496decc417d
+		summarizeBy: none
+		sourceColumn: sector
+	column median_gap
+		dataType: double
+		formatString: 0.0
+		lineageTag: a0e38e52-1778-5138-bebb-53c35d0f3af6
+		summarizeBy: sum
+		sourceColumn: median_gap
+	column mean_gap
+		dataType: double
+		formatString: 0.0
+		lineageTag: 87fe77d0-1875-5c08-99d6-51a1cfdb7a08
+		summarizeBy: sum
+		sourceColumn: mean_gap
+	column median_bonus_gap
+		dataType: double
+		formatString: 0.0
+		lineageTag: a3a51baa-402d-53ce-a4d5-5134a836fe2d
+		summarizeBy: sum
+		sourceColumn: median_bonus_gap
+	column female_top_q
+		dataType: double
+		formatString: 0.0
+		lineageTag: 520766fb-7141-52e2-9a5a-28ae36c99657
+		summarizeBy: sum
+		sourceColumn: female_top_q
+	column female_lower_q
+		dataType: double
+		formatString: 0.0
+		lineageTag: ad3fb207-b191-5abe-8163-5c14e264d219
+		summarizeBy: sum
+		sourceColumn: female_lower_q
+	partition UKUS = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "uk_us_parents.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"median_gap", type number}, {"mean_gap", type number}, {"median_bonus_gap", type number}, {"female_top_q", type number}, {"female_lower_q", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

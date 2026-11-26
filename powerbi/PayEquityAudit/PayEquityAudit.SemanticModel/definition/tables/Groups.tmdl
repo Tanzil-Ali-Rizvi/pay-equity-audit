@@ -1,0 +1,52 @@
+table Groups
+	lineageTag: 7f442cd6-4d2f-5f38-84b4-75edffee17ac
+
+	column comparator
+		dataType: string
+		lineageTag: 140ee657-6077-5128-9a39-b8c1f69b0aea
+		summarizeBy: none
+		sourceColumn: comparator
+	column department
+		dataType: string
+		lineageTag: b1a33e4a-5504-53ca-af9c-83fbb2d26573
+		summarizeBy: none
+		sourceColumn: department
+	column department_name
+		dataType: string
+		lineageTag: 340f4986-55d8-527e-bddf-3da6a0b128b4
+		summarizeBy: none
+		sourceColumn: department_name
+	column grade
+		dataType: string
+		lineageTag: 22684dea-9f52-5d73-9cb1-33bb14fb419a
+		summarizeBy: none
+		sourceColumn: grade
+	column family
+		dataType: string
+		lineageTag: c6ad7193-a846-5b72-ae95-5b732a182676
+		summarizeBy: none
+		sourceColumn: family
+	column unexplained_gap
+		dataType: double
+		formatString: 0.0
+		lineageTag: 26814567-b6ee-521a-8fab-893ce0fa74f8
+		summarizeBy: sum
+		sourceColumn: unexplained_gap
+	column unexplained_p
+		dataType: double
+		formatString: 0.000
+		lineageTag: aa842019-2dfb-545e-bf5f-090e75ad7e96
+		summarizeBy: sum
+		sourceColumn: unexplained_p
+	partition Groups = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Employees, {"comparator", "department", "department_name", "grade", "family"}), {"comparator"}),
+				    Stats = Table.TransformColumnTypes(GroupStats_Source, {{"unexplained_gap", type number}, {"unexplained_p", type number}}, "en-US"),
+				    Joined = Table.NestedJoin(Source, {"comparator"}, Stats, {"comparator"}, "s", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Joined, "s", {"unexplained_gap", "unexplained_p"})
+				in
+				    Expanded
+
+	annotation PBI_ResultType = Table

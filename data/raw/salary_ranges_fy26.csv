@@ -1,0 +1,98 @@
+plan,grade,minimum,midpoint,maximum,range_type
+General Salary Schedule,N5,43969,50773,57576,range
+General Salary Schedule,N6,43969,51830,59689,range
+General Salary Schedule,N7,43969,52957,61946,range
+General Salary Schedule,N8,43969,54210,64452,range
+General Salary Schedule,N9,45111,56099,67088,range
+General Salary Schedule,N10,46644,58287,69930,range
+General Salary Schedule,N11,48253,60575,72898,range
+General Salary Schedule,N12,49928,62973,76018,range
+General Salary Schedule,N13,51703,65499,79296,range
+General Salary Schedule,N14,53567,68156,82745,range
+General Salary Schedule,N15,55517,70934,86352,range
+General Salary Schedule,N16,57596,73873,90149,range
+General Salary Schedule,N17,59897,77015,94134,range
+General Salary Schedule,N18,62328,80325,98322,range
+General Salary Schedule,N19,64942,83827,102711,range
+General Salary Schedule,N20,67672,87497,107323,range
+General Salary Schedule,N21,70556,91361,112166,range
+General Salary Schedule,N22,73569,95411,117252,range
+General Salary Schedule,N23,76742,99673,122603,range
+General Salary Schedule,N24,80070,104134,128198,range
+General Salary Schedule,N25,83556,108823,134086,range
+General Salary Schedule,N26,87235,113754,140274,range
+General Salary Schedule,N27,91058,118915,146770,range
+General Salary Schedule,N28,94837,124211,153585,range
+General Salary Schedule,N29,98806,129774,160742,range
+General Salary Schedule,N30,102978,135621,168264,range
+General Salary Schedule,N31,107356,141757,176156,range
+General Salary Schedule,N32,111948,146642,181336,range
+General Salary Schedule,N33,116774,151648,186520,range
+General Salary Schedule,N34,121845,156775,191708,range
+General Salary Schedule,N35,127170,162031,196892,range
+General Salary Schedule,N36,132763,167418,202077,range
+General Salary Schedule,N37,138626,172941,207256,range
+General Salary Schedule,N38,144786,178326,211866,range
+General Salary Schedule,N39,151257,183070,214884,range
+General Salary Schedule,N40,158049,187975,217901,range
+MCGEO OPT/SLT,5,43969,50773,57576,range
+MCGEO OPT/SLT,6,43969,51830,59689,range
+MCGEO OPT/SLT,7,43969,52957,61946,range
+MCGEO OPT/SLT,8,43969,54210,64452,range
+MCGEO OPT/SLT,9,45111,56099,67088,range
+MCGEO OPT/SLT,10,46644,58287,69930,range
+MCGEO OPT/SLT,11,48253,60575,72898,range
+MCGEO OPT/SLT,12,49928,62973,76018,range
+MCGEO OPT/SLT,13,51703,65499,79296,range
+MCGEO OPT/SLT,14,53567,68156,82745,range
+MCGEO OPT/SLT,15,55517,70934,86352,range
+MCGEO OPT/SLT,16,57596,73873,90149,range
+MCGEO OPT/SLT,17,59897,77015,94134,range
+MCGEO OPT/SLT,18,62328,80325,98322,range
+MCGEO OPT/SLT,19,64942,83827,102711,range
+MCGEO OPT/SLT,20,67672,87497,107323,range
+MCGEO OPT/SLT,21,70556,91361,112166,range
+MCGEO OPT/SLT,22,73569,95411,117252,range
+MCGEO OPT/SLT,23,76742,99673,122603,range
+MCGEO OPT/SLT,24,80070,104134,128198,range
+MCGEO OPT/SLT,25,83556,108823,134086,range
+MCGEO OPT/SLT,26,87235,113754,140274,range
+MCGEO OPT/SLT,27,91058,118915,146770,range
+MCGEO OPT/SLT,28,94837,124211,153585,range
+Management Leadership Service,M1,129054,176467,223880,range
+Management Leadership Service,M2,113715,157272,200829,range
+Management Leadership Service,M3,98662,136651,174642,range
+Fire/Rescue Management,B3,97813,130180,162548,range
+Fire/Rescue Management,B4,106816,142802,178789,range
+Fire/Rescue Management,B6,122102,162411,202720,range
+Police Leadership Service,A2,101702,142930,184161,range
+Police Leadership Service,A3,118040,165310,212580,range
+Executive,EX3,151886,205046,258206,range
+Executive,EX2,154924,209147,263370,range
+Executive,EX1,175428,236828,298225,range
+Executive,EX0,210513,284194,357873,range
+Medical Doctor,MD1,135100,168498,201892,range
+Medical Doctor,MD2,147919,184656,221392,range
+Medical Doctor,MD3,162025,202432,242841,range
+Medical Doctor,MD4,177540,221990,266438,range
+Inspector General,IG,153695,205756,257817,range
+Fire/Rescue Bargaining Unit,F1,62102,77975,93848,step
+Fire/Rescue Bargaining Unit,F2,65207,81875,98543,step
+Fire/Rescue Bargaining Unit,F3,68469,85970,103472,step
+Fire/Rescue Bargaining Unit,F4,75317,94566,113815,step
+Fire/Rescue Bargaining Unit,B1,82855,104031,125207,step
+Fire/Rescue Bargaining Unit,B2,93429,117308,141187,step
+Police Bargaining Unit,P2,70056,89818,109580,step
+Police Bargaining Unit,P3,73560,94308,115057,step
+Police Bargaining Unit,P4,77239,99025,120811,step
+Police Bargaining Unit,P5,81103,103978,126852,step
+Police Bargaining Unit,A1,89213,114372,139532,step
+Correctional Officers,C3,61765,74394,87024,step
+Correctional Officers,C4,64512,80773,97034,step
+Correctional Officers,C5,70275,89907,109539,step
+Correctional Officers,C6,76933,98613,120293,step
+Deputy Sheriffs,G2,65969,76696,87422,step
+Deputy Sheriffs,G3,70107,84655,99203,step
+Deputy Sheriffs,G4,74534,95469,116404,step
+Deputy Sheriffs,D1,81299,104328,127357,step
+Police Bargaining Unit,P1,70056,89818,109580,step

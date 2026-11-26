@@ -1,0 +1,22 @@
+table Departments
+	lineageTag: 6f95dcbe-0985-586e-a18a-f1f6fbd64d8b
+
+	column department
+		dataType: string
+		lineageTag: e3901ac6-f755-5d22-ac0c-56f51a31ef4b
+		summarizeBy: none
+		sourceColumn: department
+	column department_name
+		dataType: string
+		lineageTag: 8e8fbf14-8783-5c69-abc9-1dbb52face55
+		summarizeBy: none
+		sourceColumn: department_name
+	partition Departments = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Employees, {"department", "department_name"}), {"department"})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

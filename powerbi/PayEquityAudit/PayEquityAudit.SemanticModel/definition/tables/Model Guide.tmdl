@@ -1,0 +1,71 @@
+table 'Model Guide'
+	lineageTag: f9649be6-4e82-5748-8ea4-3027a0618c29
+
+	column Object
+		dataType: string
+		lineageTag: 7ca31b37-9649-5e9e-86d4-1be80728a5c8
+		summarizeBy: none
+		sourceColumn: Object
+	column 'Object Type'
+		dataType: string
+		lineageTag: a4fbddd8-6d8e-53cc-a0b5-b20cf126b2bd
+		summarizeBy: none
+		sourceColumn: Object Type
+	column Group
+		dataType: string
+		lineageTag: 53b35b14-7036-5925-a06f-98d0088453e9
+		summarizeBy: none
+		sourceColumn: Group
+	column 'What it does'
+		dataType: string
+		lineageTag: 4132afa0-789d-543d-8591-5949ebca926f
+		summarizeBy: none
+		sourceColumn: What it does
+	column 'Why it was created'
+		dataType: string
+		lineageTag: 3093f715-f79c-5f6d-9424-71929c9746b0
+		summarizeBy: none
+		sourceColumn: Why it was created
+	column 'What it helps find out'
+		dataType: string
+		lineageTag: 0d6329dc-422c-5098-9280-05ed99817ce3
+		summarizeBy: none
+		sourceColumn: What it helps find out
+	column 'Question Type'
+		dataType: string
+		lineageTag: b0160fbf-20be-5307-811a-21742b8958f7
+		summarizeBy: none
+		sourceColumn: Question Type
+	column 'Question it answers'
+		dataType: string
+		lineageTag: 52ddd522-a839-5bba-badb-95ca89187d3a
+		summarizeBy: none
+		sourceColumn: Question it answers
+	partition 'Model Guide' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows({
+				        {"Employees", "Table", "Fact", "One row per 2025 employee: pay, FY26 range, part-time flag, comparator group, compa-ratio, range flags, governance label", "Holds the business logic in Power Query so every measure is a simple aggregate", "Who is paid what, against which range", "WHAT", "What is each employee paid against their range?"},
+				        {"Groups", "Table", "Dimension", "One row per department + grade comparator group, with the Python long-service regression result", "Equal-pay comparisons must be like for like: same department, same grade", "Where same-job gaps are", "WHERE", "Which job groups pay women less?"},
+				        {"Departments", "Table", "Dimension", "42 county departments", "Slices every page by department", "Which departments need action", "WHERE", "Which departments carry the cost?"},
+				        {"Ranges", "Table", "Reference", "97 FY26 grade ranges parsed from 12 published salary schedules", "Defines minimum, midpoint and maximum", "Below-minimum and at-maximum staff", "WHAT", "What is the published range for each grade?"},
+				        {"GapTrend", "Table", "Python results", "Raw, adjusted and total-pay gaps 2019-2025", "The adjusted gap needs a regression, so Python supplies it", "Whether the gap is closing", "HOW", "Is the gap closing?"},
+				        {"UKUS / UKSummary", "Table", "Benchmark", "UK gender pay gap filings 2017-2025; UK arms of 47 US companies", "A market benchmark for the 5% line", "How this employer compares with US companies that already report", "WHY", "How does a reporting US company look?"},
+				        {"Reconciliation", "Table", "QA", "21 headline figures with the Python value", "Proves DAX and Python agree", "Whether the model can be trusted", "HOW", "Do DAX and Python match?"},
+				        {"Raw Gap FT %", "Measure", "02 Pay Gaps", "(median men - median women) / median men, full-time base pay", "UK/EU reporting convention", "The headline unadjusted gap", "WHAT", "How much less are women paid, before any controls?"},
+				        {"Adjusted Gap % (regression)", "Measure", "01 Core", "Gap after grade, department and long service (OLS on log pay, robust SE)", "The like-for-like answer the EU directive asks for", "Whether pay is equitable for equal work", "WHY", "Is there a gap for the same work?"},
+				        {"Total Pay Gap FT %", "Measure", "02 Pay Gaps", "Median gap on base + overtime + longevity", "Overtime is where the gap is", "Whether earnings differ even when base pay does not", "WHY", "Why do men earn more in total?"},
+				        {"Group Action", "Measure", "03 Comparator Groups", "None / Adjust / Justify / Explained from the gap, unexplained gap and p-value", "Turns statistics into a decision", "Which groups need a pay change", "HOW", "What should we do about each group?"},
+				        {"Groups to Adjust", "Measure", "03 Comparator Groups", "Groups with an unexplained gap of 5%+ and p < 0.05", "The action list", "How many same-job gaps must be fixed", "WHAT", "How many groups need adjusting?"},
+				        {"Gap Adjustment Cost", "Measure", "06 Adjustment Cost", "Raise each full-time woman in an Adjust group by the unexplained gap, capped at grade max", "Budget for closing gaps", "What it costs to fix", "HOW", "What does closing the gaps cost?"},
+				        {"Raise to Minimum Cost", "Measure", "06 Adjustment Cost", "Lift every full-time employee below range minimum to the minimum", "Pay transparency means paying within the posted range", "Cost of range compliance", "HOW", "What does range compliance cost?"},
+				        {"Median Compa-Ratio", "Measure", "04 Pay Ranges", "Median of base / range midpoint, full-time staff with a range", "Standard comp metric", "Where staff sit in their ranges", "WHAT", "Are people paid above or below midpoint?"},
+				        {"At Maximum %", "Measure", "04 Pay Ranges", "Share of full-time staff exactly at range maximum", "Topped-out staff limit range-based raises", "Range compression", "WHY", "How many people are topped out?"},
+				        {"Department Status", "Measure", "07 Departments", "Adjust / Review / Raise to minimum / Equitable", "A one-word status per department", "Where HR should start", "WHERE", "Which departments need attention first?"},
+				        {"Reconciliation Status", "Measure", "10 Governance & QA", "PASS when every DAX value is within 0.01 of Python", "Trust in the numbers", "Model integrity", "HOW", "Can I trust this report?"}
+				    }, {"Object", "Object Type", "Group", "What it does", "Why it was created", "What it helps find out", "Question Type", "Question it answers"})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
